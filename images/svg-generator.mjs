@@ -83,8 +83,8 @@ const mirrorXY = (point, center) => {
     return {x: 2 * center.x - point.x, y: 2 * center.y - point.y};
 }
 
-const toSVG = (content, width, height) =>
-    prettier.format(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${content}</svg>`, prettierOptions);
+const toSVG = async (content, width, height) =>
+    await prettier.format(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${content}</svg>`, prettierOptions);
 
 const rect = (x, y, width, height, fill, stroke, strokeWidth) =>
     `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/>`;
@@ -320,8 +320,8 @@ const competitionAreaTop = (offsetX, offsetY, addBaskets = true) => {
     const basket1Color = constants.colors.basket1;
     const basket2Color = constants.colors.basket2;
     const baskets = addBaskets
-        ? `${basketTop(courtOffsetX - backboardThickness, (playAreaWidth - backboardWidth) / 2, 0, basket1Color)}
-            ${basketTop(courtOffsetX + courtLength + backboardThickness, (playAreaWidth + backboardWidth) / 2, 180, basket2Color)}`
+        ? `${basketTop(courtOffsetX - backboardThickness, (playAreaWidth - backboardWidth) / 2, 0, basket2Color)}
+            ${basketTop(courtOffsetX + courtLength + backboardThickness, (playAreaWidth + backboardWidth) / 2, 180, basket1Color)}`
         : '';
 
     return `<g transform="translate(${offsetX}, ${offsetY})">
@@ -475,20 +475,19 @@ const courtTopWithDimensions = (locale = 'en') => {
         </g>`;
 }
 
-const courtSVG = toSVG(court(0, 0), courtLength, courtWidth);
-const playAreaWithMarkingsTopSVG = toSVG(playAreaWithMarkingsTop(0, 0), playAreaLength, playAreaWidth);
-const competitionAreaSVG = toSVG(competitionAreaTop(0, 0), playAreaLength, playAreaWidth);
-const courtWithDimensionsEnglishSVG = toSVG(courtTopWithDimensions('en'), courtWithDimensionsSizeX, courtWithDimensionsSizeY);
-const courtWithDimensionsEstonianSVG = toSVG(courtTopWithDimensions('et'), courtWithDimensionsSizeX, courtWithDimensionsSizeY);
-const basket1FrontSVG = toSVG(basketFront(0, 0, constants.colors.basket1, constants.markers.basket1IDs), constants.backboard.width, constants.backboard.height);
-const basket2FrontSVG = toSVG(basketFront(0, 0, constants.colors.basket2, constants.markers.basket2IDs), constants.backboard.width, constants.backboard.height);
-const basket1FrontWithDimensionsSVG = toSVG(basketFrontWithDimensions(constants.colors.basket1, constants.markers.basket1IDs), constants.backboard.width + 180, constants.backboard.height + 120);
-const basket2FrontWithDimensionsSVG = toSVG(basketFrontWithDimensions(constants.colors.basket2, constants.markers.basket2IDs), constants.backboard.width + 180, constants.backboard.height + 120);
-const markerBasket1LeftSVG = toSVG(basketMarker(constants.markers.basket1IDs[0], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
-const markerBasket1RightSVG = toSVG(basketMarker(constants.markers.basket1IDs[1], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
-const markerBasket2LeftSVG = toSVG(basketMarker(constants.markers.basket2IDs[0], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
-const markerBasket2RightSVG = toSVG(basketMarker(constants.markers.basket2IDs[1], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
-
+const courtSVG = await toSVG(court(0, 0), courtLength, courtWidth);
+const playAreaWithMarkingsTopSVG = await toSVG(playAreaWithMarkingsTop(0, 0), playAreaLength, playAreaWidth);
+const competitionAreaSVG = await toSVG(competitionAreaTop(0, 0), playAreaLength, playAreaWidth);
+const courtWithDimensionsEnglishSVG = await toSVG(courtTopWithDimensions('en'), courtWithDimensionsSizeX, courtWithDimensionsSizeY);
+const courtWithDimensionsEstonianSVG = await toSVG(courtTopWithDimensions('et'), courtWithDimensionsSizeX, courtWithDimensionsSizeY);
+const basket1FrontSVG = await toSVG(basketFront(0, 0, constants.colors.basket1, constants.markers.basket1IDs), constants.backboard.width, constants.backboard.height);
+const basket2FrontSVG = await toSVG(basketFront(0, 0, constants.colors.basket2, constants.markers.basket2IDs), constants.backboard.width, constants.backboard.height);
+const basket1FrontWithDimensionsSVG = await toSVG(basketFrontWithDimensions(constants.colors.basket1, constants.markers.basket1IDs), constants.backboard.width + 180, constants.backboard.height + 120);
+const basket2FrontWithDimensionsSVG = await toSVG(basketFrontWithDimensions(constants.colors.basket2, constants.markers.basket2IDs), constants.backboard.width + 180, constants.backboard.height + 120);
+const markerBasket1LeftSVG = await toSVG(basketMarker(constants.markers.basket1IDs[0], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
+const markerBasket1RightSVG = await toSVG(basketMarker(constants.markers.basket1IDs[1], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
+const markerBasket2LeftSVG = await toSVG(basketMarker(constants.markers.basket2IDs[0], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
+const markerBasket2RightSVG = await toSVG(basketMarker(constants.markers.basket2IDs[1], markerWidth, markerHeight, 0, 0), markerWidth, markerHeight);
 
 fs.writeFileSync('court_markings.svg', playAreaWithMarkingsTopSVG);
 fs.writeFileSync('competition_area_top.svg', competitionAreaSVG);

@@ -14,3 +14,5 @@
 . Bye in Swiss-system tournament does not reward victory any more.
 Robot basketball management software defines the scoring system,
 and it can change without changes in the rules.
+. Basket locations are swapped to match what the robot basketball manager expects
+: blue on the left and magenta on the right.
